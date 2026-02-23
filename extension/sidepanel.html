@@ -1,0 +1,172 @@
+<!doctype html>
+<html>
+  <head>
+    <title>LinkedIn Outreach</title>
+    <style>
+      :root {
+        --primary: #0a66c2;
+        --bg: #f3f2ef;
+        --text: #000000;
+        --card-bg: #ffffff;
+      }
+      body {
+        font-family:
+          -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", "Fira Sans", Ubuntu, Oxygen, "Oxygen Sans",
+          Cantarell, "Droid Sans", "Apple Color Emoji", "Segoe UI Emoji",
+          "Segoe UI Symbol", "Lucida Grande", Helvetica, Arial, sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        margin: 0;
+        padding: 16px;
+      }
+      .header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+      .header h1 {
+        font-size: 18px;
+        margin: 0;
+        color: var(--primary);
+      }
+      .tabs {
+        display: flex;
+        border-bottom: 1px solid #ddd;
+        margin-bottom: 16px;
+      }
+      .tab {
+        flex: 1;
+        padding: 10px;
+        text-align: center;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 14px;
+        border-bottom: 2px solid transparent;
+      }
+      .tab.active {
+        color: var(--primary);
+        border-bottom-color: var(--primary);
+      }
+      .section {
+        display: none;
+      }
+      .section.active {
+        display: block;
+      }
+      .card {
+        background: var(--card-bg);
+        border-radius: 8px;
+        padding: 16px;
+        box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+        margin-bottom: 16px;
+      }
+      button {
+        width: 100%;
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 10px;
+        border-radius: 20px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 10px;
+      }
+      button:hover {
+        background: #004182;
+      }
+      .profile-list {
+        max-height: 300px;
+        overflow-y: auto;
+        margin-top: 10px;
+      }
+      .profile-item {
+        padding: 8px;
+        border-bottom: 1px solid #eee;
+        font-size: 13px;
+      }
+      #status {
+        font-size: 12px;
+        color: #666;
+        margin-top: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <h1>Outreach Sidebar</h1>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" data-target="scrape-section">Scrape</div>
+      <div class="tab" data-target="connect-section">Connect</div>
+      <div class="tab" data-target="message-section">Message</div>
+      <div class="tab" data-target="crm-section">CRM</div>
+    </div>
+
+    <div id="scrape-section" class="section active">
+      <div class="card">
+        <p>Go to LinkedIn search results page and click Scrape.</p>
+        <p style="font-size: 11px; color: #666; font-style: italic;">Tip: Click the "People" filter for best results.</p>
+        <button id="scrape-btn">Scrape Profiles</button>
+        <div id="scrape-status"></div>
+        <div class="profile-list" id="scraped-list"></div>
+      </div>
+    </div>
+
+    <div id="connect-section" class="section">
+      <div class="card">
+        <p>Send connection requests to scraped profiles.</p>
+        <input type="file" id="csv-upload" accept=".csv" style="margin-bottom: 10px; width: 100%;">
+        <button id="fetch-profiles-btn">Fetch from DB</button>
+        <button id="connect-btn">Start Connecting</button>
+        <div id="connect-status"></div>
+        <div class="profile-list" id="connect-list"></div>
+      </div>
+    </div>
+
+    <div id="message-section" class="section">
+      <div class="card">
+        <p>Send messages to accepted connections.</p>
+        <textarea
+          id="message-text"
+          placeholder="Enter your message here..."
+          style="width: 100%; height: 80px; margin-bottom: 10px"
+        ></textarea>
+        <button id="message-btn">Send Messages</button>
+        <div id="message-status"></div>
+      </div>
+    </div>
+
+    <div id="crm-section" class="section">
+      <div class="card">
+        <p style="margin-top: 0;">Manage your leads and their statuses.</p>
+        <div style="display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;">
+          <button id="refresh-crm-btn" style="flex: 1; margin: 0;">Refresh DB</button>
+          <button id="sync-sent-btn" style="flex: 1; margin: 0; background: #f59e0b;">Sync Sent</button>
+          <button id="sync-replied-btn" style="flex: 1; margin: 0; background: #10b981;">Sync Replies</button>
+        </div>
+        <div id="crm-status" style="font-size: 12px; color: #666; margin-bottom: 8px;"></div>
+        <div class="table-container" style="max-height: 400px; overflow-y: auto;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 12px; text-align: left;">
+            <thead>
+              <tr style="border-bottom: 2px solid #ddd;">
+                <th style="padding: 8px;">Name</th>
+                <th style="padding: 8px;">Headline</th>
+                <th style="padding: 8px;">Status</th>
+                <th style="padding: 8px;">Added</th>
+                <th style="padding: 8px;">Link</th>
+              </tr>
+            </thead>
+            <tbody id="crm-table-body">
+              <!-- CRM rows will be injected here -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script src="sidepanel.js"></script>
+  </body>
+</html>
